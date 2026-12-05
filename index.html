@@ -500,21 +500,6 @@
       });
     }
 
-      .then(() => {
-        msg.style.display = "block";
-        msg.textContent = "✓ Sent! Check your inbox for your Polyclinic Surge & Cold-Chain Audit Kit.";
-        e.target.reset();
-        btn.disabled = false;
-        btn.textContent = "🎁 Unlock Free Clinic Audit Kit Now →";
-      })
-      .catch(() => {
-        msg.style.display = "block";
-        msg.style.color = "#FCA5A5";
-        msg.textContent = "⚠️ Something went wrong. Please try again.";
-        btn.disabled = false;
-        btn.textContent = "🎁 Unlock Free Clinic Audit Kit Now →";
-      });
-    }
 
 
   function switchTab(tab) {

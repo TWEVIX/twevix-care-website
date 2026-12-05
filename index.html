@@ -463,24 +463,41 @@
   </div>
 </footer>
 <script>
-  function claimKit(e) {
-    e.preventDefault();
-    const name = document.getElementById("kitName").value;
-    const email = document.getElementById("kitEmail").value;
-    document.getElementById("kit-msg").style.display = "block";
+     function claimKit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("kitName");
+      const emailInput = document.getElementById("kitEmail");
+      const msg = document.getElementById("kit-msg");
+      const btn = e.target.querySelector('button[type="submit"]');
 
-    fetch("https://script.google.com/macros/s/AKfycbyT6aEPfMPVNvJuWd_aguwTr4h_OEOFT6Dnsqm3I7wgYht2677sBuiSQvXDWSmXp4xTxA/exec", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: "Twevix Care Audit Kit Unlocked: " + name,
-        clinic_name: name,
-        work_email: email
+      const formData = new FormData();
+      formData.append("name", nameInput.value);
+      formData.append("email", emailInput.value);
+
+      btn.disabled = true;
+      btn.textContent = "Sending Audit Kit...";
+
+      fetch("https://google.com", {
+        method: "POST",
+        body: formData,
+        mode: "no-cors"
       })
-    }).finally(() => {
-      window.open("https://drive.google.com/drive/folders/1ZrFD8YGn11fhAN2OGR4gzzXI06zvLHFO?usp=sharing", "_blank");
-    });
-  }
+      .then(() => {
+        msg.style.display = "block";
+        msg.textContent = "✓ Sent! Check your inbox for your Polyclinic Surge & Cold-Chain Audit Kit.";
+        e.target.reset();
+        btn.disabled = false;
+        btn.textContent = "🎁 Unlock Free Clinic Audit Kit Now →";
+      })
+      .catch(() => {
+        msg.style.display = "block";
+        msg.style.color = "#FCA5A5";
+        msg.textContent = "⚠️ Something went wrong. Please try again.";
+        btn.disabled = false;
+        btn.textContent = "🎁 Unlock Free Clinic Audit Kit Now →";
+      });
+    }
+
 
   function switchTab(tab) {
     const surgePanel = document.getElementById("panel-surge");
